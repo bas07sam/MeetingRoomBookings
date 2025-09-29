@@ -1,0 +1,245 @@
+@import url('https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700&display=swap');
+
+:root{
+  --primary:#4fc3f7;
+  --secondary:#a07ab5;
+  --accent:#e74c3c;
+  --bg-start:#f0f4f8;
+  --bg-end:#dae3e9;
+  --text:#333;
+  --light:#666;
+  --line:#e6edf2;
+  --frame:#fafafa;
+  --radius:12px;
+  --trans:.25s;
+  --booking-meeting:rgba(79,195,247,.20);
+  --booking-interview:rgba(160,122,181,.20);
+}
+
+*{box-sizing:border-box;margin:0;padding:0;font-family:'Tajawal',sans-serif}
+body{
+  direction:rtl;
+  background:linear-gradient(to bottom right,var(--bg-start),var(--bg-end)) fixed no-repeat center/cover;
+  color:var(--text);
+  line-height:1.55;
+  padding:100px 20px 70px;
+}
+
+#main-header{
+  position:fixed;top:0;left:0;right:0;height:70px;z-index:1000;
+  background:#fff;box-shadow:0 2px 4px rgba(0,0,0,.1);
+  display:flex;align-items:center;justify-content:center;padding:0 15px
+}
+.header-actions{
+  position:absolute;left:15px;top:50%;transform:translateY(-50%);
+  display:flex;gap:8px
+}
+.back-button,.notes-button{
+  background:transparent;border:2px solid var(--primary);color:var(--primary);
+  font-weight:700;font-size:14px;padding:6px 10px;border-radius:var(--radius);
+  cursor:pointer;transition:background var(--trans),color var(--trans)
+}
+.back-button:hover,.notes-button:hover{background:var(--primary);color:#fff}
+.header-title{font-size:18px;font-weight:700;pointer-events:none}
+.header-logo{position:absolute;right:15px;top:50%;transform:translateY(-50%)}
+.header-logo img{height:36px;transition:transform var(--trans)}
+.header-logo img:hover{transform:scale(1.1)}
+
+.container{
+  width:100%;max-width:1200px;margin:20px auto;
+  background:rgba(255,255,255,.92);padding:20px;border-radius:var(--radius);
+  border:1px solid var(--line);box-shadow:0 4px 12px rgba(0,0,0,.08);
+  backdrop-filter:blur(6px)
+}
+
+.mobile-intro{display:none;font-size:16px;margin-bottom:10px;text-align:center;color:var(--primary)}
+
+.form-section{
+  display:grid;
+  grid-template-columns: repeat(6, 1fr);
+  grid-template-areas:
+    "room day start end type owner"
+    ".    .   .     .   .    submit";
+  gap:16px 16px;
+  margin-bottom:18px;
+  align-items:end
+}
+.form-section .form-group:nth-child(1){grid-area:room}
+.form-section .form-group:nth-child(2){grid-area:day}
+.form-section .form-group:nth-child(3){grid-area:start}
+.form-section .form-group:nth-child(4){grid-area:end}
+.form-section .form-group:nth-child(5){grid-area:type}
+.form-section .form-group:nth-child(6){grid-area:owner}
+.button-group{grid-area:submit;justify-self:stretch}
+
+.form-group{display:flex;flex-direction:column;text-align:right;min-width:0}
+.form-group label{font-weight:700;margin-bottom:6px;position:relative;white-space:normal;line-height:1.2}
+.form-group label::after{content:" *";color:var(--accent);position:absolute;top:0;right:-10px}
+.form-group select,.form-group input{
+  width:100%;padding:10px 12px;border:1px solid #cfd8e3;border-radius:14px;
+  font-size:14px;background:#fff;color:var(--text);
+  transition:border-color var(--trans),box-shadow var(--trans)
+}
+.form-group select:focus,.form-group input:focus{border-color:var(--primary);box-shadow:0 0 0 3px rgba(79,195,247,.22);outline:0}
+.button-group button{
+  width:100%;padding:12px 16px;border:0;border-radius:14px;
+  background:var(--primary);color:#fff;font-size:16px;font-weight:800;cursor:pointer;
+  transition:transform var(--trans),background var(--trans),box-shadow var(--trans)
+}
+.button-group button:hover{background:#27b0f3;transform:translateY(-2px);box-shadow:0 8px 18px rgba(0,0,0,.08)}
+
+.room-tabs{display:flex;gap:10px;flex-wrap:wrap;margin:6px 0 14px}
+.room-tab{
+  background:#fff;border:1px solid var(--line);color:#0b2a36;
+  border-radius:999px;padding:8px 14px;font-weight:800;cursor:pointer;
+  transition:transform .25s,background .25s,border-color .25s,color .25s
+}
+.room-tab:hover{transform:translateY(-1px)}
+.room-tab[aria-selected="true"]{background:var(--primary);color:#fff;border-color:transparent;box-shadow:0 8px 18px rgba(79,195,247,.28)}
+
+.rooms-grid{display:grid;grid-template-columns:1fr;gap:24px}
+#roomsContainer{
+  position:relative;
+  padding-inline:10px;
+  box-sizing:border-box;
+  overflow-x:auto;
+  overscroll-behavior-x:contain;
+  -webkit-overflow-scrolling:touch
+}
+.room-section{margin:0}
+
+.table-wrapper{
+  display:inline-block;
+  min-width:100%;
+  overflow:visible;
+  border:1px solid var(--line);
+  border-radius:12px;
+  background:var(--frame);
+  box-shadow:0 4px 8px rgba(0,0,0,.08);
+  isolation:isolate
+}
+
+.table-wrapper > table,
+.table-wrapper > .room-table{
+  width:max-content;
+  min-width:1200px;
+  border-collapse:collapse;
+  table-layout:auto;
+  margin:0;background:#fff
+}
+
+.table-wrapper thead{
+  position:sticky;top:0;z-index:5;
+  background:var(--primary);color:#fff
+}
+.table-wrapper thead th{padding:6px 6px;font-size:12px}
+.time-head{display:flex;flex-direction:column;align-items:center;line-height:1.05}
+.time-head .t{font-weight:700}
+.time-head .ampm{font-size:11px;opacity:.95}
+
+th,td{
+  border:1px solid #e0e0e0;
+  text-align:center;
+  padding:10px 6px;
+  font-size:13px;
+  transition:background var(--trans)
+}
+tbody tr:hover{background:rgba(79,195,247,.10)}
+.freeCell{background:#fff}
+.bookedCell{
+  background:#f7fbff;font-weight:700;cursor:pointer;
+  white-space:normal;word-break:break-word
+}
+.bookedCell .small-text{white-space:normal;word-break:break-word}
+
+.table-wrapper tbody td:first-child,
+.table-wrapper thead th:first-child{
+  position:sticky;right:0;z-index:6;
+  background:#eef9ff;color:#222;font-weight:700
+}
+
+.type-اجتماع{background:var(--booking-meeting)}
+.type-مقابلة{background:var(--booking-interview)}
+.small-text{font-size:.83em;color:var(--light);margin-top:4px}
+
+#hidden-footer{
+  position:fixed;bottom:0;left:0;right:0;height:60px;z-index:1000;
+  background:#fff;box-shadow:0 -2px 4px rgba(0,0,0,.1);
+  display:flex;align-items:center;justify-content:center;
+  font-size:12px;color:#999;user-select:none
+}
+
+.update-modal{position:fixed;inset:0;display:none;z-index:2000}
+.update-modal.show{display:block}
+.update-backdrop{position:absolute;inset:0;background:rgba(0,0,0,.55);backdrop-filter:blur(2px)}
+.update-card{
+  position:relative;max-width:560px;margin:12vh auto 0;
+  background:#fff;color:#222;border:1px solid var(--line);border-radius:16px;
+  padding:16px;box-shadow:0 20px 50px rgba(0,0,0,.35)
+}
+.update-head{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+.update-head .ico{font-size:22px}
+.update-actions{display:flex;gap:8px;margin-top:10px}
+.update-actions .btn{
+  background:var(--primary);color:#fff;border:0;border-radius:12px;
+  padding:10px 14px;font-weight:800;cursor:pointer
+}
+
+.notes-body{display:flex;flex-direction:column;gap:10px}
+.notes-card{
+  display:flex;align-items:center;justify-content:space-between;
+  background:#f6fbff;border:1px solid var(--line);border-radius:12px;padding:10px 12px
+}
+.notes-name{font-weight:800;color:#0b2a36}
+.notes-mail{color:#0a6fb6;text-decoration:none;font-weight:700}
+.notes-mail:hover{text-decoration:underline}
+.notes-list{margin:0 18px;display:grid;gap:6px}
+
+.toast{display:none !important}
+
+@media (min-width: 992px){
+  .table-wrapper > table,
+  .table-wrapper > .room-table{
+    min-width:0;
+    width:100%;
+    table-layout:fixed
+  }
+  .table-wrapper thead th:first-child,
+  .table-wrapper tbody td:first-child{
+    min-width:120px;width:120px
+  }
+  th,td{padding:8px 6px;font-size:12px}
+}
+
+@media (max-width:768px){
+  body{padding:80px 10px 60px}
+  .header-title{display:none}
+  .mobile-intro{display:block}
+  .header-logo img{height:32px}
+  .container{padding:15px;max-width:100%}
+
+  .form-section{
+    grid-template-columns:1fr;
+    grid-template-areas:
+      "room"
+      "day"
+      "start"
+      "end"
+      "type"
+      "owner"
+      "submit";
+    gap:12px
+  }
+
+  th,td{padding:8px 4px;font-size:12px}
+
+  #roomsContainer{max-height:60vh;scroll-behavior:smooth}
+  #roomsContainer::-webkit-scrollbar{height:8px}
+  #roomsContainer::-webkit-scrollbar-thumb{background:#cfeaf8;border-radius:8px}
+  #roomsContainer{scrollbar-width:thin}
+
+  .table-wrapper tbody td:first-child,
+  .table-wrapper thead th:first-child{
+    position:static;right:auto;background:#eef9ff
+  }
+}

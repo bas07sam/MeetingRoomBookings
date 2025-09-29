@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>نظام حجز قاعة الاجتماعات</title>
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="icon" href="favicon.ico" type="image/x-icon">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <header id="main-header">
+    <div class="header-actions">
+      <button class="back-button" onclick="undoBooking()" aria-label="تراجع">تراجع</button>
+      <button class="notes-button" id="openNotes" aria-label="ملاحظات">ملاحظات</button>
+    </div>
+    <h1 class="header-title">نظام حجز قاعة الاجتماعات بقطاع بناء القدرات</h1>
+    <div class="header-logo">
+      <img src="sdaia-logo.png" alt="شعار SDAIA">
+    </div>
+  </header>
+
+  <div id="updateModalFull" class="update-modal" aria-hidden="true">
+    <div class="update-backdrop"></div>
+    <div class="update-card" role="dialog" aria-modal="true" aria-labelledby="updateTitle">
+      <div class="update-head">
+        <span class="ico" aria-hidden="true">🆕</span>
+        <h3 id="updateTitle">تحديث جديد</h3>
+      </div>
+      <p>تمت إضافة قاعتين: <b>الدور الثالث (الكبرى)</b> و<b>الدور الثاني</b>. يمكنك التبديل بينهما من أزرار التبويب فوق الجدول.</p>
+      <div class="update-actions">
+        <button id="updateClose" class="btn">تمام</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="notesModal" class="update-modal" aria-hidden="true">
+    <div class="update-backdrop"></div>
+    <div class="update-card" role="dialog" aria-modal="true" aria-labelledby="notesTitle">
+      <div class="update-head">
+        <span class="ico" aria-hidden="true">📝</span>
+        <h3 id="notesTitle">الحذف</h3>
+      </div>
+      <div class="notes-body">
+        <p>في حالة <b>تغيير موعد</b> أو <b>حذف موعد</b> معيّن، فضلاً تواصل مع:</p>
+        <div class="notes-card">
+          <div class="notes-name">بسام الغامدي</div>
+          <a href="mailto:baalghamdi@nic.gov.sa" class="notes-mail">baalghamdi@nic.gov.sa</a>
+        </div>
+        <ul class="notes-list">
+          <li>اذكر القاعة، اليوم، والوقت </li>
+          <li>أو تواصل بشكل شفهي</li>
+        </ul>
+      </div>
+      <div class="update-actions">
+        <button id="notesClose" class="btn">إغلاق</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="container">
+    <p class="mobile-intro">نظام حجز قاعة الاجتماعات بقطاع بناء القدرات</p>
+
+    <div class="form-section">
+      <div class="form-group">
+        <label for="roomSelect">اختر القاعة:</label>
+        <select id="roomSelect" required>
+          <option value="">-- اختر القاعة --</option>
+          <option value="floor2">الدور الثاني</option>
+          <option value="floor3" selected>الدور الثالث (الكبرى)</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="daySelect">اختر اليوم:</label>
+        <select id="daySelect" required>
+          <option value="">-- اختر اليوم --</option>
+          <option value="0">الأحد</option>
+          <option value="1">الاثنين</option>
+          <option value="2">الثلاثاء</option>
+          <option value="3">الأربعاء</option>
+          <option value="4">الخميس</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="startTimeSelect">وقت البدء:</label>
+        <select id="startTimeSelect" required></select>
+      </div>
+
+      <div class="form-group">
+        <label for="endTimeSelect">وقت الانتهاء:</label>
+        <select id="endTimeSelect" required></select>
+      </div>
+
+      <div class="form-group">
+        <label for="bookingTypeSelect">نوع الحجز:</label>
+        <select id="bookingTypeSelect" required>
+          <option value="">-- اختر النوع --</option>
+          <option value="اجتماع">اجتماع</option>
+          <option value="مقابلة">مقابلة</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="meetingOwner">صاحب الاجتماع:</label>
+        <input type="text" id="meetingOwner" placeholder="ادخل اسم صاحب الاجتماع" required>
+      </div>
+
+      <div class="form-group button-group">
+        <button onclick="bookSlot()">حجز</button>
+      </div>
+    </div>
+
+    <div id="roomsContainer" class="rooms-grid"></div>
+  </div>
+
+  <footer id="hidden-footer">© 2025 جميع الحقوق محفوظة</footer>
+
+  <script type="module" src="script.js"></script>
+  <script>
+    document.getElementById('openNotes')?.addEventListener('click',()=>document.getElementById('notesModal')?.classList.add('show'));
+    document.getElementById('notesClose')?.addEventListener('click',()=>document.getElementById('notesModal')?.classList.remove('show'));
+    document.querySelector('#notesModal .update-backdrop')?.addEventListener('click',()=>document.getElementById('notesModal')?.classList.remove('show'));
+  </script>
+</body>
+</html>
